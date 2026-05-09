@@ -1,0 +1,1396 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>超能洗衣液互动小程序 UI</title>
+  <style>
+    :root {
+      --app-height: 100svh;
+      --app-width: 100vw;
+      --app-gap: 16px;
+      --device-w: min(calc(var(--app-width) - var(--app-gap)), calc((var(--app-height) - var(--app-gap)) * 608 / 1242), 608px);
+      --device-h: calc(var(--device-w) * 1242 / 608);
+      --screen-w: calc(var(--device-w) * 532 / 608);
+      --screen-h: calc(var(--device-w) * 1162 / 608);
+      --screen-left: calc(var(--device-w) * 38 / 608);
+      --screen-top: calc(var(--device-w) * 34 / 608);
+      --green: #61ca55;
+      --leaf: #2fae52;
+      --blue: #1668d9;
+      --ink: #173047;
+      --muted: #65798b;
+      --line: rgba(80, 154, 177, .18);
+      --card: rgba(255, 255, 255, .94);
+      --shadow: 0 14px 30px rgba(70, 136, 164, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    html {
+      overflow: hidden;
+      background: linear-gradient(180deg, #bcefff, #eefdea);
+    }
+
+    body {
+      width: 100%;
+      height: var(--app-height);
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: var(--app-height);
+      padding: calc(var(--app-gap) / 2);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        linear-gradient(rgba(183, 238, 250, .18), rgba(255, 255, 255, .12)),
+        url("super-laundry-assets/reference.png") center / cover no-repeat fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -28px;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 48% 12%, rgba(255, 255, 255, .8) 0 8%, transparent 20%),
+        radial-gradient(circle at 14% 72%, rgba(255, 255, 255, .46) 0 8%, transparent 21%),
+        linear-gradient(180deg, rgba(174, 236, 255, .78), rgba(245, 255, 249, .65));
+      backdrop-filter: blur(12px);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, transparent 0 68%, rgba(116, 194, 79, .25) 100%),
+        radial-gradient(ellipse at 50% 100%, rgba(52, 128, 41, .42) 0 12%, transparent 50%);
+      pointer-events: none;
+    }
+
+    button,
+    input { font: inherit; }
+
+    .stage {
+      position: relative;
+      width: var(--device-w);
+      height: var(--device-h);
+      margin: auto;
+      flex: 0 0 auto;
+    }
+
+    .iphone {
+      position: absolute;
+      inset: calc(var(--device-w) * 22 / 608) calc(var(--device-w) * 26 / 608) calc(var(--device-w) * 20 / 608);
+      border-radius: calc(var(--device-w) * 72 / 608);
+      background:
+        linear-gradient(90deg, #1c251e, #9aac8e 5%, #d7e4d0 8%, #111 12%, #050505 88%, #6c7f69 94%, #e8f0e0 97%, #1a211d);
+      box-shadow:
+        0 24px 58px rgba(8, 20, 22, .42),
+        0 6px 8px rgba(255, 255, 255, .55) inset;
+    }
+
+    .iphone::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--device-w) * 9 / 608);
+      border-radius: calc(var(--device-w) * 62 / 608);
+      background: #020304;
+      box-shadow:
+        0 0 0 calc(var(--device-w) * 2 / 608) rgba(255, 255, 255, .08) inset,
+        0 0 0 calc(var(--device-w) * 1 / 608) rgba(0, 0, 0, .8);
+    }
+
+    .iphone::after { display: none; }
+
+    .side-button {
+      position: absolute;
+      width: calc(var(--device-w) * 4 / 608);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #cdd9c6, #647360);
+      box-shadow: 0 0 0 1px rgba(35, 50, 34, .42);
+    }
+
+    .left-one { left: calc(var(--device-w) * 21 / 608); top: calc(var(--device-w) * 226 / 608); height: calc(var(--device-w) * 86 / 608); }
+    .left-two { left: calc(var(--device-w) * 21 / 608); top: calc(var(--device-w) * 334 / 608); height: calc(var(--device-w) * 86 / 608); }
+    .left-three { left: calc(var(--device-w) * 21 / 608); top: calc(var(--device-w) * 438 / 608); height: calc(var(--device-w) * 61 / 608); }
+    .right-one { right: calc(var(--device-w) * 19 / 608); top: calc(var(--device-w) * 367 / 608); height: calc(var(--device-w) * 126 / 608); }
+
+    .screen {
+      position: absolute;
+      left: var(--screen-left);
+      top: var(--screen-top);
+      z-index: 4;
+      width: var(--screen-w);
+      height: var(--screen-h);
+      overflow: hidden;
+      border-radius: calc(var(--device-w) * 54 / 608);
+      background: linear-gradient(180deg, #bff0ff 0%, #f7fcff 54%, #efffea 100%);
+      box-shadow: none;
+    }
+
+    .home-page {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(243, 252, 255, 0) 0 58%, #f7fbff 59% 100%),
+        linear-gradient(180deg, #bfefff, #f9fff8);
+    }
+
+    .top-art {
+      height: calc(var(--screen-w) * 790 / 853);
+      background: url("super-laundry-assets/reference.png") center top / 100% calc(var(--screen-w) * 1844 / 853 * .885) no-repeat;
+    }
+
+    .quick-entry {
+      margin: calc(var(--screen-w) * 18 / 853) 17px calc(var(--screen-w) * 12 / 853);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-entry-card {
+      position: relative;
+      min-width: 0;
+      border: 0;
+      padding: 0;
+      height: 112px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 9px 20px rgba(111, 150, 178, .2);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .quick-entry-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,.9),
+        inset 0 -22px 26px rgba(255,255,255,.9);
+      pointer-events: none;
+    }
+
+    .quick-entry-visual {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .quick-entry-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .quick-entry-img {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0) 0 64%, rgba(255,255,255,.88) 83%, #fff 100%),
+        var(--entry-bg);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .quick-entry-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      z-index: 2;
+      color: #273547;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255,255,255,.75);
+    }
+
+    .fresh-section {
+      position: relative;
+      z-index: 2;
+      margin-top: calc(var(--screen-w) * 24 / 853);
+      padding: 0 17px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 12px;
+      color: #182735;
+      font-size: 15px;
+      font-weight: 1000;
+      line-height: 1;
+    }
+
+    .section-title::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #ffdf5f 0 13%, transparent 14%),
+        radial-gradient(circle at 50% 17%, #fff 0 14%, transparent 15%),
+        radial-gradient(circle at 83% 50%, #fff 0 14%, transparent 15%),
+        radial-gradient(circle at 50% 83%, #fff 0 14%, transparent 15%),
+        radial-gradient(circle at 17% 50%, #fff 0 14%, transparent 15%),
+        #96dc6a;
+      box-shadow: 0 3px 8px rgba(91, 161, 83, .18);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 15px;
+      padding: 0;
+      text-align: left;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .product-visual {
+      position: relative;
+      height: 128px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 15%, rgba(255,255,255,.9) 0 9%, transparent 20%),
+        linear-gradient(180deg, #bfefff 0%, #ebffdc 56%, #9dde74 100%);
+    }
+
+    .product-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 14% 83%, rgba(255,255,255,.9) 0 8%, transparent 9%),
+        radial-gradient(ellipse at 74% 74%, rgba(255,255,255,.9) 0 9%, transparent 10%),
+        radial-gradient(ellipse at 44% 87%, rgba(255, 187, 139, .75) 0 7%, transparent 8%),
+        linear-gradient(12deg, transparent 0 52%, rgba(77, 168, 72, .14) 53% 100%);
+    }
+
+    .reference-product {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .reference-product img {
+      position: absolute;
+      left: calc(-100% * var(--crop-x) / var(--crop-w));
+      top: calc(-100% * var(--crop-y) / var(--crop-h));
+      width: calc(100% * var(--src-w) / var(--crop-w));
+      height: calc(100% * var(--src-h) / var(--crop-h));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .product-badge {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      z-index: 3;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 1000;
+      line-height: 1.1;
+      text-align: center;
+      background: linear-gradient(145deg, #96db60, #4fb351);
+      box-shadow: 0 5px 10px rgba(62, 146, 68, .22);
+    }
+
+    .product-card:nth-child(2) .product-badge {
+      background: linear-gradient(145deg, #ffc15d, #ff944a);
+    }
+
+    .product-info {
+      position: relative;
+      min-height: 60px;
+      padding: 8px 10px 10px;
+      background: #fff;
+    }
+
+    .product-name {
+      min-height: 24px;
+      margin: 0 0 8px;
+      color: #1e2d3b;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      color: #ff6576;
+      font-size: 18px;
+      font-weight: 1000;
+      line-height: 1;
+    }
+
+    .cart {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff9db0, #ff7389);
+      box-shadow: 0 6px 12px rgba(255, 116, 137, .25);
+    }
+
+    .cart::before {
+      content: "";
+      width: 17px;
+      height: 17px;
+      background: #fff;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.2 7.2h13.4l-1.45 7.1a2 2 0 0 1-1.96 1.6H9.1a2 2 0 0 1-1.97-1.65L5.75 5.9H3.7a1.2 1.2 0 0 1 0-2.4h2.95c.58 0 1.08.42 1.18.99l.48 2.71Zm3.55 13.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm6.7 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.2 7.2h13.4l-1.45 7.1a2 2 0 0 1-1.96 1.6H9.1a2 2 0 0 1-1.97-1.65L5.75 5.9H3.7a1.2 1.2 0 0 1 0-2.4h2.95c.58 0 1.08.42 1.18.99l.48 2.71Zm3.55 13.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Zm6.7 0a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .cart::after {
+      display: none;
+    }
+
+    .lab-banner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 112px;
+      margin: 16px 0 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)),
+        url("super-laundry-assets/reference.png") center calc(100% + 8px) / 100% auto no-repeat;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lab-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.72);
+      pointer-events: none;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--device-w) * 25 / 608);
+      z-index: 8;
+      width: calc(var(--device-w) * 141 / 608);
+      height: calc(var(--device-w) * 42 / 608);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 74% 50%, #10172c 0 8%, #030305 9% 18%, transparent 19%),
+        linear-gradient(180deg, #000, #020203);
+      box-shadow:
+        0 1px 1px rgba(255, 255, 255, .05) inset,
+        0 5px 10px rgba(0, 0, 0, .35);
+    }
+
+    .home-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--device-w) * 31 / 608);
+      z-index: 9;
+      width: calc(var(--device-w) * 150 / 608);
+      height: calc(var(--device-w) * 5 / 608);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #111;
+      opacity: .9;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 7;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hotspot:focus-visible,
+    .icon-btn:focus-visible,
+    .primary-btn:focus-visible,
+    .ghost-btn:focus-visible,
+    .product-card:focus-visible {
+      outline: 3px solid rgba(22, 104, 217, .38);
+      outline-offset: 2px;
+    }
+
+    .view {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      padding: 48px 16px 24px;
+      background:
+        radial-gradient(circle at 70% 10%, rgba(255, 255, 255, .92) 0 9%, transparent 22%),
+        linear-gradient(180deg, #bdecff 0%, #f8fff7 45%, #efffe4 100%);
+    }
+
+    .view[hidden] { display: none; }
+
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      margin-bottom: 12px;
+    }
+
+    .view-header h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .icon-btn,
+    .primary-btn,
+    .ghost-btn {
+      border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #2d9348;
+      font-size: 24px;
+      font-weight: 900;
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 8px 18px rgba(74, 143, 166, .18);
+    }
+
+    .view-scroll {
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .view-scroll::-webkit-scrollbar { display: none; }
+
+    .panel {
+      border-radius: 18px;
+      padding: 15px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.88);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.15;
+    }
+
+    .panel p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .top-row,
+    .points-row,
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: #2d9348;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(95, 168, 189, .16);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 36%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #58ca51, #ffca4d);
+    }
+
+    .primary-btn,
+    .ghost-btn {
+      min-height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #59c847, #35a950);
+      box-shadow: 0 8px 14px rgba(52, 166, 73, .22);
+    }
+
+    .ghost-btn {
+      color: #2d9348;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(56, 168, 78, .22);
+      box-shadow: none;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 12px;
+      color: #548063;
+      font-size: 12px;
+      font-weight: 1000;
+      background: linear-gradient(180deg, #f4fff2, #ddf7cf);
+      box-shadow: inset 0 0 0 1px rgba(94, 178, 90, .16);
+      cursor: pointer;
+    }
+
+    .day.done {
+      color: #fff;
+      background: linear-gradient(145deg, #5bc94f, #2da851);
+      box-shadow: 0 7px 12px rgba(62, 162, 75, .18);
+    }
+
+    .day.today {
+      color: #fff;
+      background: linear-gradient(145deg, #ffcb50, #ff8c5d);
+    }
+
+    .mixer {
+      display: grid;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      color: #40586c;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .slider-row input {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .formula {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eefcff, #f9fff1);
+    }
+
+    .flask {
+      position: relative;
+      width: 70px;
+      height: 82px;
+      margin: auto;
+    }
+
+    .flask::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 0;
+      width: 14px;
+      height: 32px;
+      border-radius: 6px 6px 0 0;
+      background: rgba(172, 228, 225, .9);
+      border: 2px solid rgba(37, 144, 151, .25);
+    }
+
+    .liquid {
+      position: absolute;
+      left: 8px;
+      bottom: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 9px 9px 24px 24px;
+      background: linear-gradient(145deg, #b4ee78, #62d0e1);
+      border: 2px solid rgba(37, 144, 151, .25);
+      transition: background .2s ease;
+    }
+
+    .formula-name {
+      margin: 0;
+      color: #19334a;
+      font-weight: 1000;
+    }
+
+    .points {
+      color: #ff8a32;
+      font-size: 24px;
+      font-weight: 1000;
+      white-space: nowrap;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .collect-card {
+      aspect-ratio: .82;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      text-align: center;
+      color: #95a7b4;
+      font-size: 11px;
+      font-weight: 1000;
+      background: linear-gradient(160deg, #f7fbff, #e8eef5);
+      border: 1px solid rgba(103, 151, 170, .18);
+    }
+
+    .collect-card.owned {
+      color: #fff;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255,255,255,.78) 0 9%, transparent 20%),
+        linear-gradient(145deg, #77d660, #35a94e);
+      box-shadow: 0 9px 14px rgba(47, 160, 72, .18);
+    }
+
+    .collect-card strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 18px;
+    }
+
+    .feed {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 9px;
+      align-items: center;
+      padding: 9px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f8ffff, #f4fff0);
+      border: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #9ee2ff, #ffe0ec);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,.65);
+    }
+
+    .feed b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .feed span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .like {
+      min-width: 34px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: #ff758b;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+
+    .task {
+      min-height: 48px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fff, #f1fff0);
+      border: 1px solid var(--line);
+    }
+
+    .task b {
+      display: block;
+      font-size: 13px;
+    }
+
+    .task span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 88px;
+      z-index: 40;
+      min-width: 198px;
+      padding: 12px 18px;
+      transform: translate(-50%, 20px);
+      border-radius: 999px;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(18, 40, 52, .84);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 520px) {
+      :root {
+        --app-gap: 0px;
+        --device-w: var(--app-width);
+        --device-h: var(--app-height);
+        --screen-w: var(--app-width);
+        --screen-h: var(--app-height);
+        --screen-left: 0px;
+        --screen-top: 0px;
+      }
+
+      html {
+        overflow: hidden;
+        min-height: 100vh;
+      }
+
+      body {
+        display: block;
+        height: var(--app-height);
+        min-height: var(--app-height);
+        padding: 0;
+        overflow: hidden;
+        background:
+          linear-gradient(rgba(183, 238, 250, .18), rgba(255, 255, 255, .12)),
+          url("super-laundry-assets/reference.png") center / cover no-repeat;
+      }
+
+      .stage {
+        width: var(--app-width);
+        height: var(--app-height);
+        margin: 0;
+      }
+
+      .iphone,
+      .side-button,
+      .dynamic-island,
+      .home-indicator,
+      .hotspot {
+        display: none;
+      }
+
+      .screen {
+        position: relative;
+        left: 0;
+        top: 0;
+        width: var(--app-width);
+        height: var(--app-height);
+        border-radius: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .home-page {
+        width: var(--app-width);
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+        padding-bottom: 18px;
+      }
+
+      .quick-entry {
+        display: flex;
+        width: calc(var(--app-width) - 28px);
+        margin: 16px 14px 12px;
+        gap: 6px;
+      }
+
+      .quick-entry-card {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        height: 104px;
+      }
+
+      .quick-entry-label {
+        bottom: 7px;
+        font-size: 10px;
+      }
+
+      .view {
+        position: fixed;
+        inset: 0;
+        padding-top: max(32px, env(safe-area-inset-top));
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="超能洗衣液互动小程序">
+    <div class="iphone" aria-hidden="true"></div>
+    <i class="side-button left-one" aria-hidden="true"></i>
+    <i class="side-button left-two" aria-hidden="true"></i>
+    <i class="side-button left-three" aria-hidden="true"></i>
+    <i class="side-button right-one" aria-hidden="true"></i>
+
+    <section class="screen" aria-label="小程序屏幕">
+      <div class="home-page">
+        <div class="top-art" aria-label="超能首页顶部视觉"></div>
+        <div class="quick-entry" aria-label="快捷入口">
+          <button class="quick-entry-card" data-open="cards-view" aria-label="打开魔法商城">
+            <div class="quick-entry-visual" aria-hidden="true">
+              <svg class="quick-entry-art" viewBox="0 0 100 108" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="mallBg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#cfd8ff"/>
+                    <stop offset=".48" stop-color="#ffe7c8"/>
+                    <stop offset="1" stop-color="#f7fbff"/>
+                  </linearGradient>
+                  <radialGradient id="mallOrb" cx=".42" cy=".35" r=".58">
+                    <stop offset="0" stop-color="#ffffff"/>
+                    <stop offset=".28" stop-color="#fff6b0"/>
+                    <stop offset=".56" stop-color="#83d8ff"/>
+                    <stop offset=".8" stop-color="#9d8cff"/>
+                    <stop offset="1" stop-color="#ffffff" stop-opacity=".95"/>
+                  </radialGradient>
+                  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <rect width="100" height="108" rx="18" fill="url(#mallBg)"/>
+                <path d="M-5 70c22-14 38-9 50-2 18 10 31-2 60 4v36H-5z" fill="#f5f8ff"/>
+                <path d="M8 74c17-8 24-2 36 1 14 4 25-8 48-1v34H8z" fill="#ffffff" fill-opacity=".78"/>
+                <ellipse cx="22" cy="19" rx="12" ry="5" fill="#f0a5d0" transform="rotate(-25 22 19)"/>
+                <circle cx="22" cy="19" r="5" fill="#8fd8ff"/>
+                <circle cx="51" cy="43" r="29" fill="url(#mallOrb)" stroke="#ffffff" stroke-opacity=".92" stroke-width="3" filter="url(#softGlow)"/>
+                <path d="M51 24l5.7 11.3 12.5 1.8-9.1 8.8 2.2 12.4L51 52.5 39.8 58.3 42 45.9l-9.1-8.8 12.5-1.8z" fill="#fff083" stroke="#7bb7ff" stroke-width="2"/>
+                <ellipse cx="40" cy="63" rx="8" ry="5" fill="#56c98e" transform="rotate(25 40 63)"/>
+                <ellipse cx="52" cy="67" rx="7" ry="4" fill="#63d16a"/>
+                <ellipse cx="62" cy="58" rx="8" ry="5" fill="#56d2ff" transform="rotate(-20 62 58)"/>
+              </svg>
+            </div>
+            <div class="quick-entry-label">魔法商城</div>
+          </button>
+          <button class="quick-entry-card" data-open="lab-view" aria-label="打开实验室">
+            <div class="quick-entry-visual" aria-hidden="true">
+              <svg class="quick-entry-art" viewBox="0 0 100 108" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="labBg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#92c96e"/>
+                    <stop offset=".55" stop-color="#d9f7a7"/>
+                    <stop offset="1" stop-color="#f9ffe9"/>
+                  </linearGradient>
+                  <linearGradient id="labLiquid" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#6ec8ff"/>
+                    <stop offset=".55" stop-color="#86dfa0"/>
+                    <stop offset="1" stop-color="#98ed7b"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="108" rx="18" fill="url(#labBg)"/>
+                <path d="M8 0h18L0 65V0z" fill="#ffffff" fill-opacity=".22"/>
+                <path d="M44 0h18L26 82H8z" fill="#ffffff" fill-opacity=".18"/>
+                <circle cx="78" cy="18" r="13" fill="#4e872d" fill-opacity=".28"/>
+                <circle cx="88" cy="20" r="7" fill="#356d21" fill-opacity=".28"/>
+                <rect x="8" y="62" width="16" height="18" rx="3" fill="#b9eb6d" stroke="#6caf45" stroke-width="2"/>
+                <path d="M39 16h22v8h-5v8l13 29c2 5-2 11-8 11H39c-6 0-10-6-8-11l13-29v-8h-5z" fill="#eaffff" stroke="#77b4d5" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M35 56c9-5 20 9 32 0v10c0 4-3 7-8 7H43c-5 0-8-3-8-7z" fill="url(#labLiquid)"/>
+                <circle cx="47" cy="62" r="7" fill="#60bdf1"/>
+                <circle cx="57" cy="63" r="7" fill="#86df78"/>
+                <circle cx="66" cy="61" r="6" fill="#c69df7"/>
+                <circle cx="73" cy="38" r="10" fill="#89d8ff" stroke="#6eaad1" stroke-width="2"/>
+                <circle cx="76" cy="36" r="1.8" fill="#1f6aa4"/>
+                <circle cx="69" cy="35" r="1.8" fill="#1f6aa4"/>
+                <path d="M68 43c3 3 8 3 11 0" stroke="#5d92c2" stroke-width="2" stroke-linecap="round"/>
+                <rect x="80" y="58" width="14" height="23" rx="2" fill="#dffaff" stroke="#79bad8" stroke-width="2"/>
+                <path d="M81 73c4-4 8 4 13 0v8H81z" fill="#8edc98"/>
+              </svg>
+            </div>
+            <div class="quick-entry-label">实验室</div>
+          </button>
+          <button class="quick-entry-card" data-open="orders-view" aria-label="打开我的订单">
+            <div class="quick-entry-visual" aria-hidden="true">
+              <svg class="quick-entry-art" viewBox="0 0 100 108" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="orderBg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff3d8"/>
+                    <stop offset=".6" stop-color="#fffaf0"/>
+                    <stop offset="1" stop-color="#ffffff"/>
+                  </linearGradient>
+                  <linearGradient id="giftBox" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#d3b98e"/>
+                    <stop offset=".55" stop-color="#f1dec0"/>
+                    <stop offset="1" stop-color="#d4b27b"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="108" rx="18" fill="url(#orderBg)"/>
+                <path d="M-8 70c14-10 23 2 34-4 11-6 20-17 37-9 12 6 20 1 45 2v49H-8z" fill="#ffffff" fill-opacity=".9"/>
+                <circle cx="17" cy="20" r="7" fill="#ffffff" fill-opacity=".76"/>
+                <circle cx="84" cy="26" r="6" fill="#ffffff" fill-opacity=".62"/>
+                <rect x="27" y="31" width="45" height="34" rx="7" fill="url(#giftBox)"/>
+                <rect x="26" y="27" width="47" height="11" rx="5" fill="#f2dfbf"/>
+                <rect x="46" y="27" width="8" height="38" rx="3" fill="#b79656"/>
+                <path d="M50 26c-6-9-15-6-11 2 2 3 7 5 11 8 4-3 9-5 11-8 4-8-5-11-11-2z" fill="#a67d38" fill-opacity=".72"/>
+                <path d="M60 70l7 7 16-17" fill="none" stroke="#aab0b6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="86" cy="82" r="12" fill="#ffffff" fill-opacity=".7"/>
+                <circle cx="14" cy="76" r="4" fill="#ffd57a"/>
+                <circle cx="90" cy="46" r="3" fill="#7cc6ff"/>
+                <circle cx="20" cy="46" r="3" fill="#ff9aa6"/>
+              </svg>
+            </div>
+            <div class="quick-entry-label">我的订单</div>
+          </button>
+          <button class="quick-entry-card" data-open="community-view" aria-label="打开调香社区">
+            <div class="quick-entry-visual" aria-hidden="true">
+              <svg class="quick-entry-art" viewBox="0 0 100 108" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="communityBg" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff2d1"/>
+                    <stop offset=".62" stop-color="#fff9ec"/>
+                    <stop offset="1" stop-color="#ffffff"/>
+                  </linearGradient>
+                  <linearGradient id="perfumeHeart" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#ffc6d9"/>
+                    <stop offset=".58" stop-color="#ff9db4"/>
+                    <stop offset="1" stop-color="#f58aa2"/>
+                  </linearGradient>
+                </defs>
+                <rect width="100" height="108" rx="18" fill="url(#communityBg)"/>
+                <circle cx="80" cy="20" r="7" fill="#ffffff" fill-opacity=".76"/>
+                <circle cx="22" cy="72" r="12" fill="#f1d979" fill-opacity=".32"/>
+                <circle cx="20" cy="58" r="5" fill="#ffffff"/>
+                <circle cx="25" cy="64" r="4" fill="#ffd8e4"/>
+                <circle cx="15" cy="66" r="4" fill="#fff0a8"/>
+                <path d="M50 28c-9-10-22-4-22 8 0 14 22 25 22 25s22-11 22-25c0-12-13-18-22-8z" fill="url(#perfumeHeart)" stroke="#f5a4b7" stroke-width="2"/>
+                <rect x="43" y="21" width="14" height="7" rx="2" fill="#d7b178"/>
+                <ellipse cx="62" cy="21" rx="10" ry="4" fill="#e6cfaa"/>
+                <path d="M58 20c8-4 15-1 17 6" fill="none" stroke="#cfb48b" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="73" cy="61" r="5" fill="#ffe7a2"/>
+                <circle cx="79" cy="55" r="4" fill="#ffd0a3"/>
+                <circle cx="84" cy="62" r="4" fill="#fff0c5"/>
+                <path d="M75 67c6-3 11-8 13-14" fill="none" stroke="#8fc861" stroke-width="3" stroke-linecap="round"/>
+                <path d="M28 75c-5 0-9-3-10-7" fill="none" stroke="#8fc861" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="quick-entry-label">调香社区</div>
+          </button>
+        </div>
+        <section class="fresh-section" aria-label="清新精选">
+          <h2 class="section-title">清新精选</h2>
+          <div class="product-grid">
+            <button class="product-card" data-tip="已加入 2.8kg 植皂香氛洗衣液">
+              <div class="product-visual">
+                <div class="reference-product" style="--src-w:853;--src-h:1844;--crop-x:31;--crop-y:1220;--crop-w:256;--crop-h:238;" aria-hidden="true">
+                  <img src="super-laundry-assets/reference.png" alt="">
+                </div>
+                <span class="product-badge">魔值<br>推荐</span>
+              </div>
+              <div class="product-info">
+                <p class="product-name">2.8kg超能植皂香氛洗衣液</p>
+                <div class="price-row"><span class="price">¥60</span><span class="cart" aria-hidden="true"></span></div>
+              </div>
+            </button>
+
+            <button class="product-card" data-tip="已加入 300G 植皂香氛洗衣凝珠">
+              <div class="product-visual">
+                <div class="reference-product" style="--src-w:853;--src-h:1844;--crop-x:302;--crop-y:1220;--crop-w:256;--crop-h:238;" aria-hidden="true">
+                  <img src="super-laundry-assets/reference.png" alt="">
+                </div>
+                <span class="product-badge">人气<br>爆款</span>
+              </div>
+              <div class="product-info">
+                <p class="product-name">300G植皂香氛洗衣凝珠</p>
+                <div class="price-row"><span class="price">¥60</span><span class="cart" aria-hidden="true"></span></div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <button class="lab-banner" data-open="lab-view" aria-label="去定制专属洁净香氛"></button>
+      </div>
+
+      <button class="hotspot" style="left:6%;top:21%;width:88%;height:26%" data-open="calendar-view" aria-label="打开720小时留香挑战"></button>
+      <button class="hotspot" style="left:5%;top:49.5%;width:21%;height:11%" data-open="cards-view" aria-label="打开魔法商城"></button>
+      <button class="hotspot" style="left:28%;top:49.5%;width:21%;height:11%" data-open="lab-view" aria-label="打开实验室"></button>
+      <button class="hotspot" style="left:51%;top:49.5%;width:21%;height:11%" data-open="orders-view" aria-label="查看我的订单"></button>
+      <button class="hotspot" style="left:74%;top:49.5%;width:21%;height:11%" data-open="community-view" aria-label="打开调香社区"></button>
+
+      <section class="view" id="calendar-view" hidden>
+        <header class="view-header">
+          <button class="icon-btn" data-back aria-label="返回首页">‹</button>
+          <h1>720小时留香日历</h1>
+          <span class="badge" id="hoursText">已记录 264 小时</span>
+        </header>
+        <div class="view-scroll">
+          <article class="panel">
+            <div class="top-row">
+              <div class="progress"><span id="progressBar"></span></div>
+              <button class="ghost-btn" id="checkInBtn">今日打卡</button>
+            </div>
+            <p>每天记录一次衣物香气，完成 30 天即可达成 720 小时留香挑战。</p>
+            <div class="calendar" id="calendar" aria-label="30天留香打卡日历"></div>
+          </article>
+          <article class="panel">
+            <div class="top-row">
+              <h2>今日香气状态</h2>
+              <span class="badge">清新 82%</span>
+            </div>
+            <p>建议上传一张晒后衣物照片，并记录前调、中调、尾调的感受。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="lab-view" hidden>
+        <header class="view-header">
+          <button class="icon-btn" data-back aria-label="返回首页">‹</button>
+          <h1>模拟调香实验室</h1>
+          <button class="ghost-btn" id="saveFormula">保存</button>
+        </header>
+        <div class="view-scroll">
+          <article class="panel">
+            <div class="top-row">
+              <h2>专属洁净香氛</h2>
+              <span class="badge">小游戏</span>
+            </div>
+            <div class="mixer">
+              <label class="slider-row"><span>茉莉</span><input type="range" min="0" max="100" value="42"><b>42</b></label>
+              <label class="slider-row"><span>青柠</span><input type="range" min="0" max="100" value="35"><b>35</b></label>
+              <label class="slider-row"><span>皂感</span><input type="range" min="0" max="100" value="66"><b>66</b></label>
+            </div>
+            <div class="formula">
+              <div class="flask" aria-hidden="true"><i class="liquid" id="liquid"></i></div>
+              <div>
+                <p class="formula-name" id="formulaName">晨露白花香</p>
+                <p id="formulaDesc">适合晒后衣物，前调清亮，中调柔软，尾调保留干净皂香。</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="top-row">
+              <h2>实验奖励</h2>
+              <span class="badge">+60 积分</span>
+            </div>
+            <p>保存配方后可以同步到调香社区，也可以继续抽取香氛卡。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="cards-view" hidden>
+        <header class="view-header">
+          <button class="icon-btn" data-back aria-label="返回首页">‹</button>
+          <h1>积分抽卡</h1>
+          <span class="points"><span id="points">860</span>分</span>
+        </header>
+        <div class="view-scroll">
+          <article class="panel">
+            <div class="points-row">
+              <div>
+                <h2>九张香氛卡</h2>
+                <p>集满可解锁商品折扣。</p>
+              </div>
+              <button class="primary-btn" id="drawCard">100分抽卡</button>
+            </div>
+            <div class="card-grid" id="cardGrid" aria-label="九宫格香氛卡册"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="community-view" hidden>
+        <header class="view-header">
+          <button class="icon-btn" data-back aria-label="返回首页">‹</button>
+          <h1>调香社区</h1>
+          <span class="badge">今日热议</span>
+        </header>
+        <div class="view-scroll">
+          <article class="feed"><i class="avatar"></i><div><b>青柠风铃香</b><span>白衬衫晒完像花园风。</span></div><span class="like">32</span></article>
+          <article class="feed"><i class="avatar"></i><div><b>白花云朵香</b><span>第 11 天还能闻到淡淡茉莉。</span></div><span class="like">58</span></article>
+          <article class="panel">
+            <div class="top-row">
+              <h2>发布配方</h2>
+              <button class="primary-btn" data-tip="配方已发布到调香社区">发布</button>
+            </div>
+            <p>分享你今天的香气比例，邀请好友闻香评分。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="orders-view" hidden>
+        <header class="view-header">
+          <button class="icon-btn" data-back aria-label="返回首页">‹</button>
+          <h1>我的订单</h1>
+          <span class="badge">1 单待支付</span>
+        </header>
+        <div class="view-scroll">
+          <article class="task"><div><b>2.8kg 植皂香氛洗衣液</b><span>留香挑战装 · 已选 1 件</span></div><button class="ghost-btn" data-tip="订单详情已打开">查看</button></article>
+          <article class="task"><div><b>积分折扣待领取</b><span>集齐 9 张香氛卡后自动抵扣</span></div><button class="ghost-btn" data-open="cards-view">去抽卡</button></article>
+        </div>
+      </section>
+    </section>
+
+    <div class="dynamic-island" aria-hidden="true"></div>
+    <div class="home-indicator" aria-hidden="true"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    function fitToVisibleViewport() {
+      const height = Math.floor(window.visualViewport?.height || window.innerHeight || document.documentElement.clientHeight);
+      const width = Math.floor(window.visualViewport?.width || window.innerWidth || document.documentElement.clientWidth);
+      document.documentElement.style.setProperty("--app-height", height + "px");
+      document.documentElement.style.setProperty("--app-width", width + "px");
+      window.scrollTo(0, 0);
+    }
+
+    fitToVisibleViewport();
+    window.addEventListener("resize", fitToVisibleViewport, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(fitToVisibleViewport, 120), { passive: true });
+    window.visualViewport?.addEventListener("resize", fitToVisibleViewport, { passive: true });
+    window.visualViewport?.addEventListener("scroll", fitToVisibleViewport, { passive: true });
+    window.addEventListener("pageshow", fitToVisibleViewport);
+
+    const toast = document.querySelector(".toast");
+    const views = document.querySelectorAll(".view");
+    const calendar = document.querySelector("#calendar");
+    const progressBar = document.querySelector("#progressBar");
+    const hoursText = document.querySelector("#hoursText");
+    const cardGrid = document.querySelector("#cardGrid");
+    const pointsNode = document.querySelector("#points");
+    const liquid = document.querySelector("#liquid");
+    const formulaName = document.querySelector("#formulaName");
+    const formulaDesc = document.querySelector("#formulaDesc");
+    const cardNames = ["白花", "青柠", "阳光", "柔皂", "晨露", "棉云", "甜橙", "绿叶", "留香"];
+    let timer;
+    let points = 860;
+    let today = 12;
+    let checkedDays = new Set([1, 2, 3, 4, 5, 8, 9, 10, 11]);
+    let ownedCards = new Set([0, 2, 4]);
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove("show"), 1500);
+    }
+
+    function openView(id) {
+      views.forEach((view) => {
+        view.hidden = view.id !== id;
+      });
+    }
+
+    function closeViews() {
+      views.forEach((view) => {
+        view.hidden = true;
+      });
+    }
+
+    function updateProgress() {
+      const hours = checkedDays.size * 24;
+      const percent = Math.min(100, Math.round(hours / 720 * 100));
+      progressBar.style.width = percent + "%";
+      hoursText.textContent = "已记录 " + hours + " 小时";
+    }
+
+    function renderCalendar() {
+      calendar.innerHTML = "";
+      for (let i = 1; i <= 30; i += 1) {
+        const day = document.createElement("button");
+        day.className = "day";
+        day.textContent = i;
+        if (checkedDays.has(i)) day.classList.add("done");
+        if (i === today && !checkedDays.has(i)) day.classList.add("today");
+        day.addEventListener("click", () => {
+          checkedDays.add(i);
+          points += 20;
+          pointsNode.textContent = points;
+          renderCalendar();
+          updateProgress();
+          showToast("第 " + i + " 天记录完成，+20 积分");
+        });
+        calendar.appendChild(day);
+      }
+    }
+
+    function renderCards() {
+      cardGrid.innerHTML = "";
+      cardNames.forEach((name, index) => {
+        const card = document.createElement("div");
+        card.className = "collect-card" + (ownedCards.has(index) ? " owned" : "");
+        card.innerHTML = (ownedCards.has(index) ? "已收集" : "待解锁") + "<strong>" + name + "</strong>";
+        cardGrid.appendChild(card);
+      });
+    }
+
+    function readMixer() {
+      const values = [...document.querySelectorAll(".slider-row input")].map((input) => Number(input.value));
+      const [jasmine, lime, soap] = values;
+      document.querySelectorAll(".slider-row").forEach((row) => {
+        row.querySelector("b").textContent = row.querySelector("input").value;
+      });
+      const hue = 88 + lime * .7 - jasmine * .18;
+      const saturation = 62 + jasmine * .18;
+      const lightness = 61 + soap * .08;
+      liquid.style.background = "linear-gradient(145deg, hsl(" + hue + " " + saturation + "% " + lightness + "%), hsl(" + (hue + 38) + " 74% 68%))";
+      if (lime > jasmine && lime > soap) {
+        formulaName.textContent = "清柠风铃香";
+        formulaDesc.textContent = "前调明亮，适合运动衣物和夏日白 T，留香感轻快干净。";
+      } else if (jasmine > soap) {
+        formulaName.textContent = "白花云朵香";
+        formulaDesc.textContent = "花香更圆润，适合床品和连衣裙，洗后会有柔软的贴肤香。";
+      } else {
+        formulaName.textContent = "晨露白花香";
+        formulaDesc.textContent = "适合晒后衣物，前调清亮，中调柔软，尾调保留干净皂香。";
+      }
+    }
+
+    document.querySelectorAll("[data-open]").forEach((item) => {
+      item.addEventListener("click", () => openView(item.dataset.open));
+    });
+
+    document.querySelectorAll("[data-tip]").forEach((item) => {
+      item.addEventListener("click", () => showToast(item.dataset.tip));
+    });
+
+    document.querySelectorAll("[data-back]").forEach((item) => {
+      item.addEventListener("click", closeViews);
+    });
+
+    document.querySelector("#checkInBtn").addEventListener("click", () => {
+      checkedDays.add(today);
+      points += 40;
+      pointsNode.textContent = points;
+      renderCalendar();
+      updateProgress();
+      showToast("今日留香打卡成功，+40 积分");
+    });
+
+    document.querySelectorAll(".slider-row input").forEach((input) => {
+      input.addEventListener("input", readMixer);
+    });
+
+    document.querySelector("#saveFormula").addEventListener("click", () => {
+      points += 60;
+      pointsNode.textContent = points;
+      showToast("专属香氛配方已保存，+60 积分");
+    });
+
+    document.querySelector("#drawCard").addEventListener("click", () => {
+      if (points < 100) {
+        showToast("积分不足，先完成任务吧");
+        return;
+      }
+      points -= 100;
+      const index = Math.floor(Math.random() * cardNames.length);
+      ownedCards.add(index);
+      pointsNode.textContent = points;
+      renderCards();
+      showToast("抽到「" + cardNames[index] + "」香氛卡");
+    });
+
+    renderCalendar();
+    renderCards();
+    readMixer();
+    updateProgress();
+  </script>
+</body>
+</html>
